@@ -4,34 +4,30 @@
 #include <ctype.h>
 
 int main() {
-    char plaintext[100];
+    char text[100];
     int k, i;
 
     printf("Enter plaintext: ");
-    fgets(plaintext, sizeof(plaintext), stdin);
+    fgets(text, sizeof(text), stdin);
 
-    printf("Enter shift value (1-25): ");
+    printf("Enter key (1-25): ");
     scanf("%d", &k);
 
     if (k < 1 || k > 25) {
-        printf("Invalid shift value!");
+        printf("Invalid key!");
         return 0;
     }
 
-    printf("\nEncrypted text: ");
-
-    for (i = 0; plaintext[i] != '\0'; i++) {
-        if (isupper(plaintext[i])) {
-            printf("%c", (plaintext[i] - 'A' + k) % 26 + 'A');
+    for (i = 0; text[i] != '\0'; i++) {
+        if (isupper(text[i])) {
+            text[i] = ((text[i] - 'A' + k) % 26) + 'A';
         }
-        else if (islower(plaintext[i])) {
-            printf("%c", (plaintext[i] - 'a' + k) % 26 + 'a');
-        }
-        else {
-            printf("%c", plaintext[i]);
+        else if (islower(text[i])) {
+            text[i] = ((text[i] - 'a' + k) % 26) + 'a';
         }
     }
 
-    printf("\n");
+    printf("Encrypted text: %s", text);
+
     return 0;
 }
