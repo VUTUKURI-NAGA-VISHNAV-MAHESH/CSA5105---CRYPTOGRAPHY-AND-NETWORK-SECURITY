@@ -4,27 +4,26 @@
 #include <string.h>
 
 int main() {
-    char plaintext[100];
-    char key[27] = "QWERTYUIOPASDFGHJKLZXCVBNM";
+    char text[100];
+    char key[] = "QWERTYUIOPASDFGHJKLZXCVBNM";
     int i;
 
     printf("Enter plaintext: ");
-    fgets(plaintext, sizeof(plaintext), stdin);
+    fgets(text, sizeof(text), stdin);
 
-    printf("\nEncrypted text: ");
+    printf("Encrypted text: ");
 
-    for (i = 0; plaintext[i] != '\0'; i++) {
-        if (isupper(plaintext[i])) {
-            printf("%c", key[plaintext[i] - 'A']);
+    for (i = 0; text[i] != '\0'; i++) {
+        if (isupper(text[i])) {
+            printf("%c", key[text[i] - 'A']);
         }
-        else if (islower(plaintext[i])) {
-            printf("%c", tolower(key[plaintext[i] - 'a']));
+        else if (islower(text[i])) {
+            printf("%c", tolower(key[text[i] - 'a']));
         }
         else {
-            printf("%c", plaintext[i]);
+            printf("%c", text[i]);
         }
     }
 
-    printf("\n");
     return 0;
 }
