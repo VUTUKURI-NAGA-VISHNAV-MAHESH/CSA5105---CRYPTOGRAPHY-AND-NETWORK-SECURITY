@@ -4,32 +4,32 @@
 #include <ctype.h>
 
 int main() {
-    char plaintext[100], key[100];
-    int i, j = 0;
+    char text[100], key[100];
+    int i, j = 0, shift;
 
     printf("Enter plaintext: ");
-    fgets(plaintext, sizeof(plaintext), stdin);
+    fgets(text, sizeof(text), stdin);
 
     printf("Enter key: ");
     scanf("%99s", key);
 
-    printf("\nEncrypted text: ");
+    printf("Encrypted text: ");
 
-    for (i = 0; plaintext[i] != '\0'; i++) {
-        if (isalpha(plaintext[i])) {
-            char ch = toupper(plaintext[i]);
-            int p = ch - 'A';
-            int k = toupper(key[j % strlen(key)]) - 'A';
+    for (i = 0; text[i] != '\0'; i++) {
+        if (isalpha(text[i])) {
+            shift = toupper(key[j % strlen(key)]) - 'A';
 
-            char encrypted = (p + k) % 26 + 'A';
-            printf("%c", encrypted);
+            if (isupper(text[i]))
+                printf("%c", (text[i] - 'A' + shift) % 26 + 'A');
+            else
+                printf("%c", (text[i] - 'a' + shift) % 26 + 'a');
 
             j++;
-        } else {
-            printf("%c", plaintext[i]);
+        }
+        else {
+            printf("%c", text[i]);
         }
     }
 
-    printf("\n");
     return 0;
 }
