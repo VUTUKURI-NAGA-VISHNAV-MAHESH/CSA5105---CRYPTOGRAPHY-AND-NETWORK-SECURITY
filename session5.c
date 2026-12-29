@@ -1,40 +1,41 @@
+
 #include <stdio.h>
-#include <string.h>
 
-int main()
-{
-    char text[100];
-    int a, b, i, p, c;
+int gcd(int a, int b) {
+    while (b != 0) {
+        int r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
 
-    printf("Enter plaintext: ");
-    scanf("%s", text);
+int main() {
+    int a, b, i;
 
-    printf("Enter values of a and b: ");
-    scanf("%d %d", &a, &b);
+    printf("Enter value of a: ");
+    scanf("%d", &a);
 
-    if (a < 0 || a > 25 || b < 0 || b > 25)
-    {
-        printf("Invalid key values");
+    printf("Enter value of b: ");
+    scanf("%d", &b);
+
+    a = (a % 26 + 26) % 26;
+    b = (b % 26 + 26) % 26;
+
+    if (gcd(a, 26) != 1) {
+        printf("Invalid value of a. Encryption is not one-to-one.\n");
         return 0;
     }
 
-    for (i = 0; text[i] != '\0'; i++)
-    {
-        if (text[i] >= 'A' && text[i] <= 'Z')
-        {
-            p = text[i] - 'A';
-            c = (a * p + b) % 26;
-            text[i] = c + 'A';
-        }
-        else if (text[i] >= 'a' && text[i] <= 'z')
-        {
-            p = text[i] - 'a';
-            c = (a * p + b) % 26;
-            text[i] = c + 'a';
-        }
-    }
+    printf("\nValid Affine Cipher\n");
+    printf("Encryption: C = (%d*p + %d) mod 26\n", a, b);
 
-    printf("Encrypted text: %s", text);
+    printf("\nPlaintext\tCiphertext\n");
+
+    for (i = 0; i < 26; i++) {
+        int c = (a * i + b) % 26;
+        printf("%c\t\t%c\n", 'A' + i, 'A' + c);
+    }
 
     return 0;
 }
